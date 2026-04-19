@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Youth Employability Summit 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,300;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #04052E;
+  --bg-mid: #0A0E3D;
+  --bg-glow: #1A1F6E;
+  --orange: #FF6A00;
+  --orange-light: #FFB84D;
+  --orange-deep: #D94B00;
+  --cream: #FFF8F0;
+  --dim: rgba(255,248,240,0.65);
+  --faint: rgba(255,248,240,0.35);
+  --display: 'Poppins', sans-serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-deep);
+  color: var(--cream);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+/* ── Animations ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+@keyframes float {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-18px) scale(1.04); }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes twinkle {
+  0%,100% { opacity:0.2; }
+  50% { opacity:1; }
+}
+
+/* ── Scroll reveal ── */
+.reveal { opacity:0; transform:translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-left { opacity:0; transform:translateX(-28px); transition: opacity .6s ease, transform .6s ease; }
+.reveal-left.visible { opacity:1; transform:translateX(0); }
+.reveal-right { opacity:0; transform:translateX(28px); transition: opacity .6s ease, transform .6s ease; }
+.reveal-right.visible { opacity:1; transform:translateX(0); }
+
+/* ── Nav ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 48px; height:68px;
+  background: rgba(4,5,46,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,106,0,0.15);
+}
+.nav-brand {
+  display:flex; align-items:center; gap:14px;
+  font-family: var(--display); font-weight:700; font-size:20px; color:var(--cream);
+  text-decoration:none;
+}
+.nav-logo {
+  width:42px; height:42px; border-radius:50%;
+  background: linear-gradient(135deg, var(--orange-light), var(--orange-deep));
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--display); font-weight:800; font-size:16px; color:var(--bg-deep);
+  box-shadow: 0 0 16px rgba(255,106,0,0.5);
+  flex-shrink:0;
+}
+.nav-divider { width:1px; height:22px; background:var(--faint); }
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a {
+  font-family: var(--mono); font-size:11px; letter-spacing:.25em; text-transform:uppercase;
+  color:var(--dim); text-decoration:none; transition: color .2s;
+}
+.nav-links a:hover { color:var(--orange-light); }
+.nav-cta {
+  padding:10px 22px; border-radius:100px;
+  background: linear-gradient(135deg, var(--orange-light), var(--orange));
+  font-family:var(--display); font-weight:700; font-size:13px; color:var(--bg-deep);
+  text-decoration:none; letter-spacing:.02em;
+  box-shadow: 0 0 20px rgba(255,106,0,0.4);
+  transition: box-shadow .2s, transform .15s;
+}
+.nav-cta:hover { box-shadow:0 0 30px rgba(255,106,0,0.65); transform:scale(1.04); }
+
+/* ── Container ── */
+.container { max-width:1200px; margin:0 auto; padding:0 40px; }
+
+/* ── HERO ── */
+#hero {
+  position:relative; min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+  background: radial-gradient(ellipse 80% 70% at 50% 50%, #3A2480 0%, var(--bg-glow) 35%, var(--bg-mid) 65%, var(--bg-deep) 100%);
+}
+#hero-canvas {
+  position:absolute; inset:0; width:100%; height:100%;
+  pointer-events:none;
+}
+.hero-glow {
+  position:absolute; border-radius:50%;
+  background: radial-gradient(circle, rgba(255,106,0,0.3) 0%, transparent 65%);
+  filter:blur(60px);
+  pointer-events:none;
+}
+.hero-glow-1 { width:700px; height:700px; top:-100px; left:50%; transform:translateX(-50%); animation:float 7s ease-in-out infinite; }
+.hero-glow-2 { width:400px; height:400px; bottom:0; right:-50px; animation:float 9s ease-in-out infinite reverse; opacity:.5; }
+
+.hero-content {
+  position:relative; z-index:10; text-align:center;
+  padding-top:80px;
+  animation: fadeUp .9s ease both;
+}
+.hero-kicker {
+  font-family:var(--mono); font-size:13px; letter-spacing:.4em; color:var(--orange-light);
+  text-transform:uppercase; margin-bottom:28px;
+}
+.hero-title {
+  font-family:var(--display); font-weight:900; line-height:.93;
+  letter-spacing:-.03em;
+}
+.hero-title .line1 {
+  font-size: clamp(72px,10vw,180px);
+  background: linear-gradient(180deg, var(--orange-light) 0%, var(--orange) 50%, var(--orange-deep) 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter: drop-shadow(0 0 40px rgba(255,106,0,0.5));
+  display:block;
+}
+.hero-title .line2 {
+  font-size: clamp(40px,5.5vw,96px);
+  color:var(--cream); display:block; margin-top:-4px;
+}
+.hero-title .line3 {
+  font-size: clamp(36px,5vw,88px);
+  color:var(--cream); display:block;
+  display:flex; align-items:center; justify-content:center; gap:18px;
+}
+.hero-title .year {
+  font-size: clamp(36px,5vw,88px);
+  font-style:italic;
+  background: linear-gradient(180deg, var(--orange-light), var(--orange-deep));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter: drop-shadow(0 0 24px var(--orange));
+}
+.hero-tagline {
+  margin-top:32px;
+  font-family:var(--display); font-size:clamp(20px,2.5vw,38px); letter-spacing:.02em;
+}
+.hero-tagline strong { font-weight:800; color:var(--cream); }
+.hero-tagline em { font-weight:300; font-style:italic; color:var(--orange-light); }
+
+.hero-pill {
+  display:inline-flex; gap:32px; align-items:center;
+  margin-top:40px; padding:16px 36px;
+  border:1px solid rgba(255,106,0,0.45);
+  border-top-width:2px;
+  border-radius:10px;
+  background: rgba(10,14,61,0.65);
+  backdrop-filter:blur(14px);
+  box-shadow: 0 8px 40px rgba(255,106,0,0.2);
+}
+.hero-pill-item { text-align:left; }
+.hero-pill-label {
+  font-family:var(--mono); font-size:9px; letter-spacing:.35em; color:var(--orange-light);
+  text-transform:uppercase; margin-bottom:5px;
+}
+.hero-pill-value {
+  font-family:var(--display); font-weight:700; font-size:clamp(14px,1.8vw,20px); color:var(--cream);
+}
+.hero-pill-divider { width:1px; height:36px; background:var(--faint); }
+
+.hero-scroll {
+  position:absolute; bottom:40px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:10px; letter-spacing:.3em; color:var(--faint);
+  text-transform:uppercase; z-index:10;
+}
+.hero-scroll-dot {
+  width:6px; height:6px; border-radius:50%; background:var(--orange);
+  animation:pulse 2s infinite;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">DU</div>
+    <div class="nav-divider"></div>
+    Skill<span style="color:var(--orange-light)">.</span>jobs
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#details">Details</a></li>
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#sponsor">Sponsor</a></li>
+  </ul>
+  <a class="nav-cta" href="#cta">Register Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-kicker">━━ DUCSU × Skill.jobs presents ━━</div>
+    <h1 class="hero-title">
+      <span class="line1">YOUTH</span>
+      <span class="line2">EMPLOYABILITY</span>
+      <span class="line3">SUMMIT <span class="year">'26</span></span>
+    </h1>
+    <p class="hero-tagline">
+      <strong>SKILL </strong><em>IS THE FUTURE.</em>
+    </p>
+    <div class="hero-pill">
+      <div class="hero-pill-item">
+        <div class="hero-pill-label">DATE</div>
+        <div class="hero-pill-value">9<sup style="font-size:.6em">th</sup> May 2026 · Saturday</div>
+      </div>
+      <div class="hero-pill-divider"></div>
+      <div class="hero-pill-item">
+        <div class="hero-pill-label">VENUE</div>
+        <div class="hero-pill-value">Senate Building · University of Dhaka</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-dot"></div>
+    scroll
+  </div>
+</section>
+</body>
+</html>
